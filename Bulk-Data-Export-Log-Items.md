@@ -1,4 +1,4 @@
-#### Common fields in all items:
+#### Common fields in all items
 
 | field       | type                                       |
 |-------------|--------------------------------------------|
@@ -8,7 +8,7 @@
 | eventDetail | object, see events below                   |
 
 
-#### Kick-off event (start of export):
+#### Kick-off event (start of export)
 
 eventId: `kickoff`
 
@@ -82,4 +82,4 @@ eventDetail fields:
 |---------------|------------------------|
 | fileUrl       | url being retrieved    |
 | resourceCount | count of lines in file |
-| fileSize      | side in mb             |
+| fileSize      | size in mb             |
