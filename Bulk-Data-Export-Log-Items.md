@@ -1,5 +1,3 @@
-# Bulk Data Export Log Items
-
 #### Common fields in all items:
 
 | field       | type                                       |
