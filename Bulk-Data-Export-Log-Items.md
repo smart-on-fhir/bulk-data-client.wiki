@@ -1,0 +1,87 @@
+# Bulk Data Export Log Items
+
+#### Common fields in all items:
+
+| field       | type                                       |
+|-------------|--------------------------------------------|
+| exportId    | UUID for this bulk export run              |
+| timestamp   | event time in ISO-8601 with local timezone |
+| eventId     | string, see events below                   |
+| eventDetail | object, see events below                   |
+
+
+#### Kick-off event (start of export):
+
+eventId: `kickoff`
+
+eventDetail fields:
+
+| field               | type                                                                    |
+|---------------------|-------------------------------------------------------------------------|
+| siteId              | site identifier if configured, null if not                              |
+| exportUrl           | URL called for export operation (including group segment if applicable) |
+| softwareName        | software.name from capability statement                                 |
+| softwareVersion     | software.version from capability statement                              |
+| softwareReleaseDate | software.releaseDate from capability statement                          |
+| fhirVersion         | fhirVersion from capability statement                                   |
+| requestParameters   | Object with all GET/POST KV params apart from patient                   |
+| errorCode           | Response status code if is not 202, null otherwise                      |
+| errorBody           | Response body if status code is not 202, null otherwise                 |
+
+
+#### Status request that returns a non 200 response
+eventId: `status`
+
+eventDetail fields:
+
+| field      | type                      |
+|------------|---------------------------|
+| code       | response http status code |
+| body       | response body             |
+| xProgress  | X-Progress header value   |
+| retryAfter | Retry-After header value  |
+
+#### Status request that returns a 200 response
+eventId: `status_complete`
+
+eventDetail fields:
+
+| field            | type                                |
+|------------------|-------------------------------------|
+| transactionTime  | transactionTime field from manifest |
+| outputFileCount  | count of items in output array      |
+| deletedFileCount | count of items in deleted array     |
+| errorFileCount   | count of items in error array       |
+
+#### File download start (output, deleted, or error file)
+eventId: `download_request`
+
+eventDetail fields:
+
+| field    | type                                                                                |
+|----------|-------------------------------------------------------------------------------------|
+| fileUrl  | url being retrieved                                                                 |
+| itemType | `output` or `deleted` or `error`                                                    |
+| type     | `type` value from output array, `Bundle` for deleted, `OperationOutcome` for error) |
+
+#### File download error
+eventId: `download_error`
+
+eventDetail fields:
+
+| field   | type                      |
+|---------|---------------------------|
+| fileUrl | url being retrieved       |
+| code    | response http status code |
+| body    | response body             |
+
+## File download completed 
+eventId: `download_complete`
+
+eventDetail fields:
+
+| field         | type                   |
+|---------------|------------------------|
+| fileUrl       | url being retrieved    |
+| resourceCount | count of lines in file |
+| fileSize      | side in mb             |
