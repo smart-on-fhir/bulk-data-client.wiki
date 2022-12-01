@@ -73,7 +73,7 @@ eventDetail fields:
 | code    | response http status code |
 | body    | response body             |
 
-## File download completed 
+#### File download complete
 eventId: `download_complete`
 
 eventDetail fields:
