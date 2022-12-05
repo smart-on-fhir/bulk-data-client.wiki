@@ -11,7 +11,9 @@
 #### Kick-off event (start of export)
 
 eventId: `kickoff`
+
 timestamp represents request start
+
 eventDetail fields:
 
 | field               | type                                                                    |
@@ -29,7 +31,9 @@ eventDetail fields:
 
 #### Status request that returns a non 200 response
 eventId: `status`
+
 timestamp represents request start
+
 eventDetail fields:
 
 | field      | type                      |
@@ -40,7 +44,10 @@ eventDetail fields:
 | retryAfter | Retry-After header value  |
 
 #### Status request that returns a 200 response
+
 eventId: `status_complete`
+
+timestamp represents request start
 
 eventDetail fields:
 
