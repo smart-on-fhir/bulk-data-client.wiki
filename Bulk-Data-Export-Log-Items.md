@@ -11,7 +11,7 @@
 #### Kick-off event (start of export)
 
 eventId: `kickoff`
-
+timestamp represents request start
 eventDetail fields:
 
 | field               | type                                                                    |
@@ -29,7 +29,7 @@ eventDetail fields:
 
 #### Status request that returns a non 200 response
 eventId: `status`
-
+timestamp represents request start
 eventDetail fields:
 
 | field      | type                      |
