@@ -63,11 +63,11 @@ eventId: `download_request`
 
 eventDetail fields:
 
-| field    | type                                                                                |
-|----------|-------------------------------------------------------------------------------------|
-| fileUrl  | url being retrieved                                                                 |
-| itemType | `output` or `deleted` or `error`                                                    |
-| type     | `type` value from output array, `Bundle` for deleted, `OperationOutcome` for error) |
+| field        | type                                                                                               |
+|--------------|----------------------------------------------------------------------------------------------------|
+| fileUrl      | `string` - url being retrieved                                                                     |
+| itemType     | `string` - `output` or `deleted` or `error`                                                        |
+| resourceType | `string` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) |
 
 #### File download error
 eventId: `download_error`
