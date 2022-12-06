@@ -85,8 +85,8 @@ eventId: `download_complete`
 
 eventDetail fields:
 
-| field         | type                   |
-|---------------|------------------------|
-| fileUrl       | url being retrieved    |
-| resourceCount | count of lines in file |
-| fileSize      | size in mb             |
+| field         | type                                          |
+|---------------|-----------------------------------------------|
+| fileUrl       | `string` - url being retrieved                |
+| resourceCount | `number` - count of (non-empty) lines in file |
+| fileSize      | `number` - size in bytes (after decompression)|
