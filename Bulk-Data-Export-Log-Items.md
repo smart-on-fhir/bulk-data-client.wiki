@@ -77,8 +77,8 @@ eventDetail fields:
 | field   | type
 |---------|---------------------------|
 | fileUrl | `string` - url being retrieved
-| code    | `string` - response http status code
-| body    | `string`|`object` - response body if available (OperationOutcome or plain text)
+| code    | `number` - response http status code
+| body    | `string` or `object` - response body if available (OperationOutcome or plain text)
 
 #### File download complete
 eventId: `download_complete`
