@@ -74,11 +74,11 @@ eventId: `download_error`
 
 eventDetail fields:
 
-| field   | type                      |
+| field   | type
 |---------|---------------------------|
-| fileUrl | url being retrieved       |
-| code    | response http status code |
-| body    | response body             |
+| fileUrl | `string` - url being retrieved
+| code    | `string` - response http status code
+| body    | `string`|`object` - response body if available (OperationOutcome or plain text)
 
 #### File download complete
 eventId: `download_complete`
