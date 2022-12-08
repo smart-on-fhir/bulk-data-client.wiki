@@ -2,7 +2,7 @@
 
 | field       | type                                       |
 |-------------|--------------------------------------------|
-| exportId    | UUID for this bulk export run              |
+| exportId    | unique identifier for this bulk export run |
 | timestamp   | event time in ISO-8601 with local timezone |
 | eventId     | string, see events below                   |
 | eventDetail | object, see events below                   |
