@@ -1,4 +1,4 @@
-#### Common fields in all items
+## Common fields in all events
 
 | field       | type                                       |
 |-------------|--------------------------------------------|
@@ -8,13 +8,31 @@
 | eventDetail | object, see events below                   |
 
 
-#### Kick-off event (start of export)
+## Logged Events
+- [**`kickoff`**           - Kick-off response (export started)](#kickoff)
+- [**`status_progress`**   - Status response with response code of 202](#status_progress)
+- [**`status_complete`**   - Status response with response code of 200](#status_complete)
+- [**`status_error`**      - Status response with response code other than 202 and 200](#status_error)
+- [**`download_request`**  - File download started](#download_request)
+- [**`download_complete`** - File download completed](#download_complete)
+- [**`download_error`**  - File download failed](#download_error)
+- [**`export_complete`**   - The entire export is complete](#export_complete)
+
+<br/>
+<br/>
+<br/>
+
+### kickoff
+
+***
+
+**Kick-off response (export started)**
 
 eventId: `kickoff`
 
-timestamp represents request start
+This even is dispatched when an export has been started (after any initial auth requests, after fetching the CapabilityStatement and after the kickoff response is received). The `timestamp` field represents request when the kickoff response is received.
 
-eventDetail fields:
+**eventDetail fields:**
 
 | field               | type                                                                    |
 |---------------------|-------------------------------------------------------------------------|
@@ -29,12 +47,17 @@ eventDetail fields:
 | errorBody           | Response body if status code is not 202, null otherwise                 |
 
 
-#### Status response with 202 response code
+### status_progress
+
+***
+
+**Status response with 202 response code**
+
 eventId: `status_progress`
 
 timestamp represents when the response is received
 
-eventDetail fields:
+**eventDetail fields:**
 
 | field      | type                               |
 |------------|------------------------------------|
@@ -43,26 +66,17 @@ eventDetail fields:
 | retryAfter | Retry-After header value or `null` |
 
 
-#### Status response with response code other than 202 and 200
-eventId: `status_error`
+### status_complete
 
-timestamp represents when the response is received
+***
 
-eventDetail fields:
-
-| field      | type                                  |
-|------------|---------------------------------------|
-| body       | response body or `null`               |
-| code       | `number` or `null` HTTP response code |
-
-
-#### Status request that returns a 200 response
+**Status request that returns a 200 response**
 
 eventId: `status_complete`
 
 timestamp represents when the response is received
 
-eventDetail fields:
+**eventDetail fields:**
 
 | field            | type                                |
 |------------------|-------------------------------------|
@@ -71,10 +85,33 @@ eventDetail fields:
 | deletedFileCount | count of items in deleted array     |
 | errorFileCount   | count of items in error array       |
 
-#### File download start (output, deleted, or error file)
+### status_error
+
+***
+
+**Status response with response code other than 202 and 200**
+
+eventId: `status_error`
+
+timestamp represents when the response is received
+
+**eventDetail fields:**
+
+| field      | type                                  |
+|------------|---------------------------------------|
+| body       | response body or `null`               |
+| code       | `number` or `null` HTTP response code |
+
+
+### download_request
+
+***
+
+**File download start (including output, deleted, error or attachment files)**
+
 eventId: `download_request`
 
-eventDetail fields:
+**eventDetail fields:**
 
 | field        | type                                                                                               |
 |--------------|----------------------------------------------------------------------------------------------------|
@@ -82,8 +119,30 @@ eventDetail fields:
 | itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                        |
 | resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments|
 
-### File download error
-**eventId**: `download_error`
+
+### download_complete
+
+***
+
+**File download completed**
+
+eventId: `download_complete`
+
+**eventDetail fields:**
+
+| field         | type                                          |
+|---------------|-----------------------------------------------|
+| fileUrl       | `string` - url being retrieved                |
+| resourceCount | `number` or `null` - count of (non-empty) lines in NDJSON file, or null for attachments |
+| fileSize      | `number` - size in bytes (after decompression)|
+
+### download_error
+
+***
+
+**File download failed**
+
+eventId: `download_error`
 
 **eventDetail fields**:
 
@@ -93,13 +152,17 @@ eventDetail fields:
 | code    | `number` - response http status code
 | body    | `string` or `object` - response body if available (OperationOutcome or plain text)
 
-#### File download complete
-eventId: `download_complete`
+### export_complete
 
-eventDetail fields:
+***
 
-| field         | type                                          |
-|---------------|-----------------------------------------------|
-| fileUrl       | `string` - url being retrieved                |
-| resourceCount | `number` or `null` - count of (non-empty) lines in NDJSON file, or null for attachments |
-| fileSize      | `number` - size in bytes (after decompression)|
+**The entire export is complete** dispatched after the last file download is completed.
+
+**eventDetail fields**:
+
+| field   | type
+|---------|---------------------------|
+| TBD...  | TBD...                    |
+
+
+
