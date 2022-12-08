@@ -29,19 +29,32 @@ eventDetail fields:
 | errorBody           | Response body if status code is not 202, null otherwise                 |
 
 
-#### Status request that returns a non 200 response
-eventId: `status`
+#### Status response with 202 response code
+eventId: `status_progress`
 
-timestamp represents request start
+timestamp represents when the response is received
 
 eventDetail fields:
 
-| field      | type                      |
-|------------|---------------------------|
-| code       | response http status code |
-| body       | response body             |
-| xProgress  | X-Progress header value   |
-| retryAfter | Retry-After header value  |
+| field      | type                               |
+|------------|------------------------------------|
+| body       | response body or `null`            |
+| xProgress  | X-Progress header value or `null`  |
+| retryAfter | Retry-After header value or `null` |
+
+
+#### Status response with response code other than 202 and 200
+eventId: `status_error`
+
+timestamp represents when the response is received
+
+eventDetail fields:
+
+| field      | type                                  |
+|------------|---------------------------------------|
+| body       | response body or `null`               |
+| code       | `number` or `null` HTTP response code |
+
 
 #### Status request that returns a 200 response
 
