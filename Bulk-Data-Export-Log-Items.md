@@ -60,7 +60,7 @@ eventDetail fields:
 
 eventId: `status_complete`
 
-timestamp represents request start
+timestamp represents when the response is received
 
 eventDetail fields:
 
@@ -82,10 +82,10 @@ eventDetail fields:
 | itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                        |
 | resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments|
 
-#### File download error
-eventId: `download_error`
+### File download error
+**eventId**: `download_error`
 
-eventDetail fields:
+**eventDetail fields**:
 
 | field   | type
 |---------|---------------------------|
