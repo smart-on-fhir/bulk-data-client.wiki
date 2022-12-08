@@ -66,8 +66,8 @@ eventDetail fields:
 | field        | type                                                                                               |
 |--------------|----------------------------------------------------------------------------------------------------|
 | fileUrl      | `string` - url being retrieved                                                                     |
-| itemType     | `string` - `output` or `deleted` or `error`                                                        |
-| resourceType | `string` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) |
+| itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                        |
+| resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments|
 
 #### File download error
 eventId: `download_error`
@@ -88,5 +88,5 @@ eventDetail fields:
 | field         | type                                          |
 |---------------|-----------------------------------------------|
 | fileUrl       | `string` - url being retrieved                |
-| resourceCount | `number` - count of (non-empty) lines in file |
+| resourceCount | `number` or `null` - count of (non-empty) lines in NDJSON file, or null for attachments |
 | fileSize      | `number` - size in bytes (after decompression)|
