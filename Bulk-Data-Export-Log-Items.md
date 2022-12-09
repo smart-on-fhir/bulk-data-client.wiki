@@ -149,7 +149,7 @@ eventId: `download_error`
 | field   | type                           | description 
 |---------|--------------------------------|-------------
 | fileUrl | `string`                       | url being retrieved
-| code    | `number`                       | response http status code
+| code    | `number` or `null`             | response http status code if available
 | body    | `string` or `object` or `null` | response body if available (OperationOutcome or plain text)
 
 ### export_complete
