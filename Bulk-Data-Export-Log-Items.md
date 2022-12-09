@@ -1,11 +1,12 @@
 ## Common fields in all events
 
-| field       | type                                       |
-|-------------|--------------------------------------------|
-| exportId    | unique identifier for this bulk export run |
-| timestamp   | event time in ISO-8601 with local timezone |
-| eventId     | string, see events below                   |
-| eventDetail | object, see events below                   |
+| field       | type                                            |
+|-------------|-------------------------------------------------|
+| exportId    | unique identifier for this bulk export run      |
+| timestamp   | event time in ISO-8601 with local timezone      |
+| eventId     | string, see events below                        |
+| eventDetail | object, see events below                        |
+| ...other    | Clients can add other properties to every event |
 
 
 ## Logged Events
@@ -36,7 +37,6 @@ This even is dispatched when an export has been started (after any initial auth 
 
 | field               | type                                                                    |
 |---------------------|-------------------------------------------------------------------------|
-| siteId              | site identifier if configured, null if not                              |
 | exportUrl           | URL called for export operation (including group segment if applicable) |
 | softwareName        | software.name from capability statement                                 |
 | softwareVersion     | software.version from capability statement                              |
