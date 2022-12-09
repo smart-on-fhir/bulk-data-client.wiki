@@ -146,11 +146,11 @@ eventId: `download_error`
 
 **eventDetail fields**:
 
-| field   | type
-|---------|---------------------------|
-| fileUrl | `string` - url being retrieved
-| code    | `number` - response http status code
-| body    | `string` or `object` - response body if available (OperationOutcome or plain text)
+| field   | type                 | description |
+|---------|----------------------|-------------|
+| fileUrl | `string`             | url being retrieved
+| code    | `number`             | response http status code
+| body    | `string` or `object` | response body if available (OperationOutcome or plain text)
 
 ### export_complete
 
@@ -158,11 +158,17 @@ eventId: `download_error`
 
 **The entire export is complete** dispatched after the last file download is completed.
 
+NOTE: If the client is unable to provide some of these stats, it should report `null` instead of `0` or omitting them.
+
 **eventDetail fields**:
 
-| field   | type
-|---------|---------------------------|
-| TBD...  | TBD...                    |
+| field       | type               | description        |
+|-------------|--------------------|--------------------|
+| files       | `number` or `null` | Total number of NDJSON files downloaded 
+| resources   | `number` or `null` | Total number of FHIR resources downloaded 
+| bytes       | `number` or `null` | Total bytes downloaded
+| attachments | `number` or `null` | Total number of attachments processed
+| duration    | `number` or `null` | Total duration in milliseconds
 
 
 
