@@ -146,11 +146,11 @@ eventId: `download_error`
 
 **eventDetail fields**:
 
-| field   | type                 | description |
-|---------|----------------------|-------------|
-| fileUrl | `string`             | url being retrieved
-| code    | `number`             | response http status code
-| body    | `string` or `object` | response body if available (OperationOutcome or plain text)
+| field   | type                           | description 
+|---------|--------------------------------|-------------
+| fileUrl | `string`                       | url being retrieved
+| code    | `number`                       | response http status code
+| body    | `string` or `object` or `null` | response body if available (OperationOutcome or plain text)
 
 ### export_complete
 
