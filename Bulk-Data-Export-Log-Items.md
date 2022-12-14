@@ -93,7 +93,7 @@ timestamp represents when the response is received
 
 eventId: `status_error`
 
-timestamp represents when the response is received
+`timestamp` represents when the response is received. Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been.
 
 **eventDetail fields:**
 
@@ -101,6 +101,7 @@ timestamp represents when the response is received
 |------------|---------------------------------------|
 | body       | response body or `null`               |
 | code       | `number` or `null` HTTP response code |
+| message    | error message if available            |
 
 
 ### download_request
@@ -144,6 +145,8 @@ eventId: `download_complete`
 
 eventId: `download_error`
 
+Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been.
+
 **eventDetail fields**:
 
 | field   | type                           | description 
@@ -151,6 +154,7 @@ eventId: `download_error`
 | fileUrl | `string`                       | url being retrieved
 | code    | `number` or `null`             | response http status code if available
 | body    | `string` or `object` or `null` | response body if available (OperationOutcome or plain text)
+| message | `string` or `null`             | optional error message
 
 ### export_complete
 
