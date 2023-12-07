@@ -10,6 +10,7 @@
 
 
 ## Logged Events
+
 - [**`kickoff`**           - Kick-off response (export started)](#kickoff)
 - [**`status_progress`**   - Status response with response code of 202](#status_progress)
 - [**`status_complete`**   - Status response with response code of 200](#status_complete)
@@ -45,6 +46,7 @@ This even is dispatched when an export has been started (after any initial auth 
 | requestParameters   | Object with all GET/POST KV params apart from patient                   |
 | errorCode           | Response status code if is not 202, null otherwise                      |
 | errorBody           | Response body if status code is not 202, null otherwise                 |
+| responseHeaders     | HTTP response headers                                                   |
 
 
 ### status_progress
@@ -93,15 +95,16 @@ timestamp represents when the response is received
 
 eventId: `status_error`
 
-`timestamp` represents when the response is received. Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been.
+`timestamp` represents when the response is received. Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been or the `responseHeaders` field to expose headers returned by the server for debugging information.
 
 **eventDetail fields:**
 
-| field      | type                                  |
-|------------|---------------------------------------|
-| body       | response body or `null`               |
-| code       | `number` or `null` HTTP response code |
-| message    | error message if available            |
+| field           | type                                  |
+|-----------------|---------------------------------------|
+| body            | response body or `null`               |
+| code            | `number` or `null` HTTP response code |
+| message         | error message if available            |
+| responseHeaders | HTTP response headers                 |
 
 
 ### download_request
@@ -114,11 +117,11 @@ eventId: `download_request`
 
 **eventDetail fields:**
 
-| field        | type                                                                                               |
-|--------------|----------------------------------------------------------------------------------------------------|
-| fileUrl      | `string` - url being retrieved                                                                     |
-| itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                        |
-| resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments|
+| field        | type                                                                                                                                   |
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| fileUrl      | `string` - url being retrieved                                                                                                         |
+| itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                                                            |
+| resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments |
 
 
 ### download_complete
@@ -131,11 +134,11 @@ eventId: `download_complete`
 
 **eventDetail fields:**
 
-| field         | type                                          |
-|---------------|-----------------------------------------------|
-| fileUrl       | `string` - url being retrieved                |
+| field         | type                                                                                    |
+|---------------|-----------------------------------------------------------------------------------------|
+| fileUrl       | `string` - url being retrieved                                                          |
 | resourceCount | `number` or `null` - count of (non-empty) lines in NDJSON file, or null for attachments |
-| fileSize      | `number` - size in bytes (after decompression)|
+| fileSize      | `number` - size in bytes (after decompression)                                          |
 
 ### download_error
 
@@ -145,16 +148,18 @@ eventId: `download_complete`
 
 eventId: `download_error`
 
-Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been.
+Typically the `code` and `body` fields will show what the error is. However, in some cases the server might reply with non-error code and with seemingly valid body but it might fail some client validation rules. In that case clients can use the `message` field to log what the error has been or the `responseHeaders` field to expose headers returned by the server for debugging information.
 
 **eventDetail fields**:
 
-| field   | type                           | description 
-|---------|--------------------------------|-------------
-| fileUrl | `string`                       | url being retrieved
-| code    | `number` or `null`             | response http status code if available
-| body    | `string` or `object` or `null` | response body if available (OperationOutcome or plain text)
-| message | `string` or `null`             | optional error message
+| field           | type                           | description                                                 |
+|-----------------|--------------------------------|-------------------------------------------------------------|
+| fileUrl         | `string`                       | url being retrieved                                         |
+| code            | `number` or `null`             | response HTTP status code if available                      |
+| body            | `string` or `object` or `null` | response body if available (OperationOutcome or plain text) |
+| message         | `string` or `null`             | optional error message                                      |
+| responseHeaders | `Record<string, string>`       | HTTP response headers                                       |
+
 
 ### export_complete
 
