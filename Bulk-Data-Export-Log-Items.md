@@ -46,7 +46,7 @@ This even is dispatched when an export has been started (after any initial auth 
 | requestParameters   | Object with all GET/POST KV params apart from patient                   |
 | errorCode           | Response status code if is not 202, null otherwise                      |
 | errorBody           | Response body if status code is not 202, null otherwise                 |
-| responseHeaders     | HTTP response headers                                                   |
+| responseHeaders     | HTTP response headers (object with key and value strings)               |
 
 
 ### status_progress
@@ -99,12 +99,12 @@ eventId: `status_error`
 
 **eventDetail fields:**
 
-| field           | type                                  |
-|-----------------|---------------------------------------|
-| body            | response body or `null`               |
-| code            | `number` or `null` HTTP response code |
-| message         | error message if available            |
-| responseHeaders | HTTP response headers                 |
+| field           | type                                                       |
+|-----------------|------------------------------------------------------------|
+| body            | response body or `null`                                    |
+| code            | `number` or `null` HTTP response code                      |
+| message         | error message if available                                 |
+| responseHeaders | HTTP response headers (object with key and value strings)  |
 
 
 ### download_request
@@ -152,13 +152,13 @@ Typically the `code` and `body` fields will show what the error is. However, in 
 
 **eventDetail fields**:
 
-| field           | type                           | description                                                 |
-|-----------------|--------------------------------|-------------------------------------------------------------|
-| fileUrl         | `string`                       | url being retrieved                                         |
-| code            | `number` or `null`             | response HTTP status code if available                      |
-| body            | `string` or `object` or `null` | response body if available (OperationOutcome or plain text) |
-| message         | `string` or `null`             | optional error message                                      |
-| responseHeaders | `Record<string, string>`       | HTTP response headers                                       |
+| field           | type                                | description                                                 |
+|-----------------|-------------------------------------|-------------------------------------------------------------|
+| fileUrl         | `string`                            | url being retrieved                                         |
+| code            | `number` or `null`                  | response HTTP status code if available                      |
+| body            | `string` or `object` or `null`      | response body if available (OperationOutcome or plain text) |
+| message         | `string` or `null`                  | optional error message                                      |
+| responseHeaders | `object` with key and value strings | HTTP response headers                                       |
 
 
 ### export_complete
