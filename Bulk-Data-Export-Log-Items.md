@@ -1,12 +1,12 @@
 ## Common fields in all events
 
-| field       | type                                            |
-|-------------|-------------------------------------------------|
-| exportId    | unique identifier for this bulk export run      |
-| timestamp   | event time in ISO-8601 with local timezone      |
-| eventId     | string, see events below                        |
-| eventDetail | object, see events below                        |
-| ...other    | Clients can add other properties to every event |
+| field       | type     | description                                            |
+|-------------|----------|--------------------------------------------------------|
+| exportId    | `string` | unique identifier for this bulk export run             |
+| timestamp   | `string` | event time in ISO-8601 with local timezone             |
+| eventId     | `string` | id of the event, one from the list below               |
+| eventDetail | `object` | object describing event, see eventDetail options below |
+| ...other    | `any`    | Clients can add other properties to every event        |
 
 
 ## Logged Events
@@ -36,17 +36,17 @@ This even is dispatched when an export has been started (after any initial auth 
 
 **eventDetail fields:**
 
-| field               | type                                                                    |
-|---------------------|-------------------------------------------------------------------------|
-| exportUrl           | URL called for export operation (including group segment if applicable) |
-| softwareName        | software.name from capability statement                                 |
-| softwareVersion     | software.version from capability statement                              |
-| softwareReleaseDate | software.releaseDate from capability statement                          |
-| fhirVersion         | fhirVersion from capability statement                                   |
-| requestParameters   | Object with all GET/POST KV params apart from patient                   |
-| errorCode           | Response status code if is not 202, null otherwise                      |
-| errorBody           | Response body if status code is not 202, null otherwise                 |
-| responseHeaders     | HTTP response headers (object with key and value strings)               |
+| field               | type                                | description                                                             |
+|---------------------|-------------------------------------|-------------------------------------------------------------------------|
+| exportUrl           | `string`                            | URL called for export operation (including group segment if applicable) |
+| softwareName        | `string` or `null`                  | software.name from capability statement, if available                   |
+| softwareVersion     | `string` or `null`                  | software.version from capability statement, if available                |
+| softwareReleaseDate | `string` or `null`                  | software.releaseDate from capability statement, if available            |
+| fhirVersion         | `string` or `null`                  | fhirVersion from capability statement, if available                     |
+| requestParameters   | `object`                            | Object with all GET/POST KV params apart from patient                   |
+| errorCode           | `number` or `null`                  | Response status code if is not 202, null otherwise                      |
+| errorBody           | `string` or `object` or `null`      | Response body if status code is not 202, null otherwise                 |
+| responseHeaders     | `object` with key and value strings | HTTP response headers                                                   |
 
 
 ### status_progress
@@ -61,11 +61,11 @@ timestamp represents when the response is received
 
 **eventDetail fields:**
 
-| field      | type                               |
-|------------|------------------------------------|
-| body       | response body or `null`            |
-| xProgress  | X-Progress header value or `null`  |
-| retryAfter | Retry-After header value or `null` |
+| field      | type                           | description                           |
+|------------|--------------------------------|---------------------------------------|
+| body       | `string` or `object` or `null` | response body if available            |
+| xProgress  | `string` or `null`             | X-Progress header value if available  |
+| retryAfter | `string` or `null`             | Retry-After header value if available |
 
 
 ### status_complete
@@ -80,12 +80,12 @@ timestamp represents when the response is received
 
 **eventDetail fields:**
 
-| field            | type                                |
-|------------------|-------------------------------------|
-| transactionTime  | transactionTime field from manifest |
-| outputFileCount  | count of items in output array      |
-| deletedFileCount | count of items in deleted array     |
-| errorFileCount   | count of items in error array       |
+| field            | type     | description                                                |
+|------------------|----------|------------------------------------------------------------|
+| transactionTime  | `string` | transactionTime field from manifest                        |
+| outputFileCount  | `number` | count of items in output array                             |
+| deletedFileCount | `number` | count of items in deleted array, 0 if deleted is undefined |
+| errorFileCount   | `number` | count of items in error array                              |
 
 ### status_error
 
@@ -99,12 +99,15 @@ eventId: `status_error`
 
 **eventDetail fields:**
 
-| field           | type                                                       |
-|-----------------|------------------------------------------------------------|
-| body            | response body or `null`                                    |
-| code            | `number` or `null` HTTP response code                      |
-| message         | error message if available                                 |
-| responseHeaders | HTTP response headers (object with key and value strings)  |
+
+
+
+| field           | type                                | description                                                 |
+|-----------------|-------------------------------------|-------------------------------------------------------------|
+| body            | `string` or `object` or `null`      | response body if available (OperationOutcome or plain text) |
+| code            | `number` or `null`                  | `number` or `null` HTTP response code                       |
+| message         | `string` or `null`                  | error message if available                                  |
+| responseHeaders | `object` with key and value strings | HTTP response headers (object with key and value strings)   |
 
 
 ### download_request
@@ -117,11 +120,11 @@ eventId: `download_request`
 
 **eventDetail fields:**
 
-| field        | type                                                                                                                                   |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| fileUrl      | `string` - url being retrieved                                                                                                         |
-| itemType     | `string` - `output` or `deleted` or `error` or `attachment`                                                                            |
-| resourceType | `string` or `null` - The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments |
+| field        | type               | description                                                                                                       |
+|--------------|--------------------|-------------------------------------------------------------------------------------------------------------------|
+| fileUrl      | `string`           | url being retrieved                                                                                               |
+| itemType     | `string`           | `output` or `deleted` or `error` or `attachment`                                                                  |
+| resourceType | `string` or `null` | The `type` value from output array (`Bundle` for deleted, `OperationOutcome` for error) or `null` for attachments |
 
 
 ### download_complete
@@ -134,11 +137,11 @@ eventId: `download_complete`
 
 **eventDetail fields:**
 
-| field         | type                                                                                    |
-|---------------|-----------------------------------------------------------------------------------------|
-| fileUrl       | `string` - url being retrieved                                                          |
-| resourceCount | `number` or `null` - count of (non-empty) lines in NDJSON file, or null for attachments |
-| fileSize      | `number` - size in bytes (after decompression)                                          |
+| field         | type               | description                                                        |
+|---------------|--------------------|--------------------------------------------------------------------|
+| fileUrl       | `string`           | url being retrieved                                                |
+| resourceCount | `number` or `null` | count of (non-empty) lines in NDJSON file, or null for attachments |
+| fileSize      | `number`           | size in bytes (after decompression)                                |
 
 ### download_error
 
@@ -171,13 +174,13 @@ NOTE: If the client is unable to provide some of these stats, it should report `
 
 **eventDetail fields**:
 
-| field       | type               | description        |
-|-------------|--------------------|--------------------|
-| files       | `number` or `null` | Total number of NDJSON files downloaded 
-| resources   | `number` or `null` | Total number of FHIR resources downloaded 
-| bytes       | `number` or `null` | Total bytes downloaded
-| attachments | `number` or `null` | Total number of attachments processed
-| duration    | `number` or `null` | Total duration in milliseconds
+| field       | type               | description                               |
+|-------------|--------------------|-------------------------------------------|
+| files       | `number` or `null` | Total number of NDJSON files downloaded   |
+| resources   | `number` or `null` | Total number of FHIR resources downloaded |
+| bytes       | `number` or `null` | Total bytes downloaded                    |
+| attachments | `number` or `null` | Total number of attachments processed     |
+| duration    | `number` or `null` | Total duration in milliseconds            |
 
 
 
