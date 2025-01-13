@@ -15,6 +15,7 @@
 - [**`status_progress`**      - Status response with response code of 202 or 200 while the export is ongoing](#status_progress)
 - [**`status_page_complete`** - Manifest response received](#status_page_complete)
 - [**`status_complete`**      - Status response when all files are ready for download](#status_complete)
+- [**`manifest_complete`**    - Shows when all manifest pages have been downloaded](#manifest_complete)
 - [**`status_error`**         - Status response with response code other than 202 and 200](#status_error)
 - [**`download_request`**     - File download started](#download_request)
 - [**`download_complete`**    - File download completed](#download_complete)
