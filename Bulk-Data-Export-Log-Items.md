@@ -11,14 +11,15 @@
 
 ## Logged Events
 
-- [**`kickoff`**           - Kick-off response (export started)](#kickoff)
-- [**`status_progress`**   - Status response with response code of 202](#status_progress)
-- [**`status_complete`**   - Status response with response code of 200](#status_complete)
-- [**`status_error`**      - Status response with response code other than 202 and 200](#status_error)
-- [**`download_request`**  - File download started](#download_request)
-- [**`download_complete`** - File download completed](#download_complete)
-- [**`download_error`**  - File download failed](#download_error)
-- [**`export_complete`**   - The entire export is complete](#export_complete)
+- [**`kickoff`**              - Kick-off response (export started)](#kickoff)
+- [**`status_progress`**      - Status response with response code of 202 or 200 while the export is ongoing](#status_progress)
+- [**`status_page_complete`** - Manifest response received](#status_page_complete)
+- [**`status_complete`**      - Status response when all manifests are received](#status_complete)
+- [**`status_error`**         - Status response with response code other than 202 and 200](#status_error)
+- [**`download_request`**     - File download started](#download_request)
+- [**`download_complete`**    - File download completed](#download_complete)
+- [**`download_error`**       - File download failed](#download_error)
+- [**`export_complete`**      - The entire export is complete](#export_complete)
 
 <br/>
 <br/>
@@ -53,7 +54,7 @@ This even is dispatched when an export has been started (after any initial auth 
 
 ***
 
-**Status response with 202 response code**
+**Status response with 202 response code, or with manifest body including a next link**
 
 eventId: `status_progress`
 
@@ -67,14 +68,17 @@ timestamp represents when the response is received
 | xProgress  | `string` or `null`             | X-Progress header value if available  |
 | retryAfter | `string` or `null`             | Retry-After header value if available |
 
+**Note:** To reduce the log size, the body is only provided if it is `OperationOutcome`, `string`, or `null`. When the status response body contains an export manifest (manifest page), the `body` property of the `eventDetail` will be set to `null`. That is because manifests can be huge and some server implementations may decide to return the last manifest page while waiting for the next one.
 
-### status_complete
+### status_page_complete
 
 ***
 
-**Status request that returns a 200 response**
+**Status request that returns a manifest**
 
-eventId: `status_complete`
+This event fires multiple times if partial manifests are supported, and once otherwise.
+
+eventId: `status_page_complete`
 
 timestamp represents when the response is received
 
@@ -86,6 +90,27 @@ timestamp represents when the response is received
 | outputFileCount  | `number` | count of items in output array                             |
 | deletedFileCount | `number` | count of items in deleted array, 0 if deleted is undefined |
 | errorFileCount   | `number` | count of items in error array                              |
+
+
+### status_complete
+
+***
+
+**Status request that returns a 200 response and all manifests have been received**
+
+eventId: `status_complete`
+
+timestamp represents when the response is received
+
+**eventDetail fields:**
+
+| field                 | type     | description                                                       |
+|-----------------------|----------|-------------------------------------------------------------------|
+| transactionTime       | `string` | transactionTime field from the last manifest                      |
+| totalOutputFileCount  | `number` | total count of items in output arrays from all manifests          |
+| totalDeletedFileCount | `number` | total count of items in deleted arrays from all manifests         |
+| totalErrorFileCount   | `number` | total count of items in error arrays from all manifests           |
+| totalManifests        | `number` | total number of manifests (1 or more in case of partial manifests)|
 
 ### status_error
 
