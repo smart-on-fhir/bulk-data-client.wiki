@@ -21,6 +21,7 @@
 - [**`download_complete`**    - File download completed](#download_complete)
 - [**`download_error`**       - File download failed](#download_error)
 - [**`export_complete`**      - The entire export is complete](#export_complete)
+- [**`client_error`**         - Proprietary event used by the bulk data client for debugging](#client_error)
 
 <br/>
 <br/>
@@ -225,4 +226,13 @@ NOTE: If the client is unable to provide some of these stats, it should report `
 | duration    | `number` or `null` | Total duration in milliseconds            |
 
 
+### client_error
+
+Proprietary event used by the bulk data client for debugging
+
+**eventDetail fields**:
+
+| field | type     | description                                                  |
+|-------|----------|--------------------------------------------------------------|
+| error | `string` | The stack trace of the error as occurred on the client side  |
 
