@@ -50,7 +50,7 @@ This even is dispatched when an export has been started (after any initial auth 
 | errorCode           | `number` or `null`                  | Response status code if is not 202, null otherwise                      |
 | errorBody           | `string` or `object` or `null`      | Response body if status code is not 202, null otherwise                 |
 | responseHeaders     | `object` with key and value strings | HTTP response headers                                                   |
-| statusEndpoint      | `string` or `null`                  | The status endpoint URL (the `Content-Location` response header) if the export was started, null otherwise |
+| statusEndpoint      | `string` or `null`                  | The status endpoint URL (the `Content-Location` response header) if the export was started, null otherwise. Since bulk-data-client 1.4.0 |
 
 
 ### status_progress
@@ -156,7 +156,7 @@ eventId: `status_error`
 | limit           | `number`                            | Optional. The maximum number of retries the client will make. See below   |
 | delay           | `number` or `null`                  | Optional. Milliseconds the client will wait before retrying, or `null` if it will not retry. See below |
 
-**Retries:** A status request can fail for temporary reasons (expired access token, network error, `429`, `5xx`, etc.). Clients that retry such requests log a `status_error` event for every failed attempt:
+**Retries (since bulk-data-client 1.4.0):** A status request can fail for temporary reasons (expired access token, network error, `429`, `5xx`, etc.). Clients that retry such requests log a `status_error` event for every failed attempt:
 
 - An event with a numeric `delay` means the client will retry. `attempt` is the number of this retry (starting from 1) and `limit` is the maximum number of retries.
 - An event with `delay: null` is the last one for this export: the client stopped checking the status. `attempt` is the number of retries made before giving up (0 if the error is not one that the client retries).
@@ -242,7 +242,7 @@ NOTE: If the client is unable to provide some of these stats, it should report `
 
 ***
 
-Proprietary event used by the bulk data client for debugging. It is also logged when the client is stopped by a signal (`SIGINT` from Ctrl+C, `SIGHUP` when the terminal or SSH session closes, or `SIGTERM`). In that case `error` is a plain message that names the signal and, if the export was started, how to resume it with `--status`. An export that ends with such an event may still be running on the server.
+Proprietary event used by the bulk data client for debugging. Since bulk-data-client 1.4.0, it is also logged when the client is stopped by a signal (`SIGINT` from Ctrl+C, `SIGHUP` when the terminal or SSH session closes, or `SIGTERM`). In that case `error` is a plain message that names the signal and, if the export was started, how to resume it with `--status`. An export that ends with such an event may still be running on the server.
 
 **eventDetail fields**:
 
@@ -252,6 +252,8 @@ Proprietary event used by the bulk data client for debugging. It is also logged 
 
 
 ## Resumed exports
+
+_Since bulk-data-client 1.4.0. Older versions log a resumed run under a new `exportId`, without a `kickoff` event._
 
 An export that was interrupted (for example by a `client_error` caused by a signal) can be resumed by running the client again with `--status <statusEndpoint>`. The resumed run does not log another `kickoff`. Instead, the client finds the original `kickoff` event in the log (by its `statusEndpoint` field, or by the `Content-Location` response header for logs written before that field was added) and logs the resumed run under the same `exportId`. If the original kickoff is not found, the resumed run gets a new `exportId` and has no `kickoff` event.
 
