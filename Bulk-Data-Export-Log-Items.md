@@ -2,7 +2,7 @@
 
 | field       | type     | description                                            |
 |-------------|----------|--------------------------------------------------------|
-| exportId    | `string` | unique identifier for this bulk export run             |
+| exportId    | `string` | unique identifier for this bulk export run (see [Resumed exports](#resumed-exports)) |
 | timestamp   | `string` | event time in ISO-8601 with local timezone             |
 | eventId     | `string` | id of the event, one from the list below               |
 | eventDetail | `object` | object describing event, see eventDetail options below |
@@ -50,6 +50,7 @@ This even is dispatched when an export has been started (after any initial auth 
 | errorCode           | `number` or `null`                  | Response status code if is not 202, null otherwise                      |
 | errorBody           | `string` or `object` or `null`      | Response body if status code is not 202, null otherwise                 |
 | responseHeaders     | `object` with key and value strings | HTTP response headers                                                   |
+| statusEndpoint      | `string` or `null`                  | The status endpoint URL (the `Content-Location` response header) if the export was started, null otherwise |
 
 
 ### status_progress
@@ -151,6 +152,17 @@ eventId: `status_error`
 | code            | `number` or `null`                  | `number` or `null` HTTP response code                       |
 | message         | `string` or `null`                  | error message if available                                  |
 | responseHeaders | `object` with key and value strings | HTTP response headers (object with key and value strings)   |
+| attempt         | `number`                            | Optional. Present if the client retries failed status requests. See below |
+| limit           | `number`                            | Optional. The maximum number of retries the client will make. See below   |
+| delay           | `number` or `null`                  | Optional. Milliseconds the client will wait before retrying, or `null` if it will not retry. See below |
+
+**Retries:** A status request can fail for temporary reasons (expired access token, network error, `429`, `5xx`, etc.). Clients that retry such requests log a `status_error` event for every failed attempt:
+
+- An event with a numeric `delay` means the client will retry. `attempt` is the number of this retry (starting from 1) and `limit` is the maximum number of retries.
+- An event with `delay: null` is the last one for this export: the client stopped checking the status. `attempt` is the number of retries made before giving up (0 if the error is not one that the client retries).
+- Events without these fields come from clients that don't retry, or from errors unrelated to retrying (e.g. an invalid manifest), and also end the export.
+
+The retry count is reset after every successful status response, so `attempt` counts consecutive failures only.
 
 
 ### download_request
@@ -228,11 +240,26 @@ NOTE: If the client is unable to provide some of these stats, it should report `
 
 ### client_error
 
-Proprietary event used by the bulk data client for debugging
+***
+
+Proprietary event used by the bulk data client for debugging. It is also logged when the client is stopped by a signal (`SIGINT` from Ctrl+C, `SIGHUP` when the terminal or SSH session closes, or `SIGTERM`). In that case `error` is a plain message that names the signal and, if the export was started, how to resume it with `--status`. An export that ends with such an event may still be running on the server.
 
 **eventDetail fields**:
 
 | field | type     | description                                                  |
 |-------|----------|--------------------------------------------------------------|
-| error | `string` | The stack trace of the error as occurred on the client side  |
+| error | `string` | The stack trace of the error as occurred on the client side, or a message if the client was stopped by a signal |
+
+
+## Resumed exports
+
+An export that was interrupted (for example by a `client_error` caused by a signal) can be resumed by running the client again with `--status <statusEndpoint>`. The resumed run does not log another `kickoff`. Instead, the client finds the original `kickoff` event in the log (by its `statusEndpoint` field, or by the `Content-Location` response header for logs written before that field was added) and logs the resumed run under the same `exportId`. If the original kickoff is not found, the resumed run gets a new `exportId` and has no `kickoff` event.
+
+As a result, one `exportId` can contain:
+
+- events from multiple runs of the client, possibly days apart
+- more than one `client_error` event
+- `status_progress` and `status_error` events logged after a `client_error`
+
+Log consumers should not assume that a `client_error` ends an export, and should compute the export's total duration from the `kickoff` and `export_complete` timestamps. The `duration` field of `export_complete` only covers the last run.
 
